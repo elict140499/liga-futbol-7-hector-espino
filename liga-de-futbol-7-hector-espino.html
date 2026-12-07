@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Liga de Fútbol 7 Héctor Espino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#04101f; --bg2:#071a30; --panel:#0a2140; --panel2:#103058;
+    --line:#1d4476; --acc:#38b6f6; --acc2:#7fd0ff; --acc-dim:#1e7fc4;
+    --txt:#eef6ff; --muted:#aecbeb; --muted2:#8fb0d8;
+    --chip:#123a6b;
+    --ok:#57d38c; --bad:#ff7a7a;
+    --radius:14px;
+    --font-d:"Oswald","Arial Narrow",sans-serif;
+    --font-b:"Barlow","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--txt);
+    background:
+      radial-gradient(1100px 520px at 88% 120px, rgba(56,182,246,.08), rgba(56,182,246,0) 60%),
+      radial-gradient(1000px 560px at 8% -60px, rgba(37,99,235,.25), rgba(37,99,235,0) 62%),
+      linear-gradient(180deg,#071a33 0%, var(--bg) 340px);
+    background-color:var(--bg);
+    font-family:var(--font-b);
+    line-height:1.5;}
+  button,[role="button"],select,input{min-height:2.25rem}
+  a{color:var(--acc2)}
+  img{display:block;max-width:100%}
+
+  /* Barra superior */
+  .topbar{background:linear-gradient(90deg,#0b2a52,#17619f 50%,#0b2a52);border-bottom:1px solid #2f7fd0;
+    text-align:center;padding:.5rem 1rem;font-family:var(--font-d);font-size:.82rem;letter-spacing:.14em;
+    font-weight:500;color:#e6f3ff;text-transform:uppercase}
+  .topbar .sp{color:var(--acc);font-size:.7rem;vertical-align:2px}
+  .topbar .q{color:var(--acc2)}
+
+  /* Encabezado */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(4,16,31,.96);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .header-in{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:.9rem;
+    padding:.55rem 1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--txt)}
+  .brand .ball{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;
+    border:2px solid rgba(56,182,246,.7);background:#082544;color:var(--acc2);
+    box-shadow:0 0 0 3px rgba(37,99,235,.35),0 0 18px rgba(56,182,246,.25)}
+  .brand .ball svg{width:32px;height:32px}
+  .brand .b1{font-family:var(--font-d);font-weight:700;font-size:1.32rem;letter-spacing:.07em;line-height:1.05}
+  .brand .b2{font-size:.62rem;letter-spacing:.24em;color:var(--acc);font-weight:700}
+  nav.main{margin-left:auto;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+  nav.main a{color:var(--txt);text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:.5rem .75rem;border-radius:8px;border:1px solid transparent}
+  nav.main a:hover{background:var(--panel2);color:var(--acc2)}
+  nav.main a.active{background:#0e3565;border-color:#3d9be9;color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 0 14px rgba(37,99,235,.35)}
+  /* Selector de categorías del encabezado: NO es navegación, solo elige la categoría */
+  .cat-nav-wrap{position:relative;flex:none}
+  .cat-nav-btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+    background:rgba(56,182,246,.08);color:var(--txt);border:1.5px solid rgba(56,182,246,.65);
+    border-radius:8px;padding:.5rem .75rem;font-family:var(--font-b);font-size:.95rem;font-weight:700;
+    line-height:1.2;min-height:2.25rem}
+  .cat-nav-btn:hover{border-color:var(--acc);background:rgba(56,182,246,.14)}
+  .cat-nav-btn .tn-cup{width:17px;height:17px;color:var(--acc);flex:none}
+  .cat-nav-btn .tn-current{color:var(--acc2);font-family:var(--font-d);font-weight:600;
+    letter-spacing:.03em;text-transform:uppercase;font-size:.92rem;white-space:nowrap}
+  .cat-nav-btn .tn-chev{width:16px;height:16px;flex:none;transition:transform .18s ease}
+  .cat-nav-wrap.open .cat-nav-btn .tn-chev{transform:rotate(180deg)}
+  .cat-nav-wrap.open .cat-nav-btn{border-color:var(--acc);background:rgba(56,182,246,.14)}
+  .header-dropdown{position:absolute;right:0;left:auto;top:calc(100% + 8px);z-index:90;
+    width:min(370px,calc(100vw - 2rem));display:none;text-align:left;
+    max-height:calc(100dvh - 7rem);overflow-y:auto;
+    background:#081f3d;border:1px solid rgba(56,182,246,.5);border-radius:14px;
+    box-shadow:0 22px 50px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.03)}
+  .cat-nav-wrap.open .header-dropdown{display:block}
+  .header-cat-note{margin:0;padding:.6rem 1rem .75rem;font-size:.76rem;color:var(--muted);
+    border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+  @media (max-width:820px){
+    .cat-nav-wrap{position:static}
+    header.site{backdrop-filter:none}
+    .header-dropdown{position:fixed;left:.75rem;right:.75rem;width:auto;top:auto;bottom:.75rem;
+      max-height:calc(100dvh - 1.5rem)}
+  }
+  .btn-acc{background:linear-gradient(180deg,#5cc4ff,#1e9bf0);color:#03233d;border:none;font-weight:800;
+    padding:.55rem 1.1rem;border-radius:10px;cursor:pointer;font-size:.92rem;
+    display:inline-flex;align-items:center;gap:.5rem;justify-content:center;
+    box-shadow:0 4px 18px rgba(56,182,246,.28);text-decoration:none}
+  .btn-acc:hover{background:linear-gradient(180deg,#7fd0ff,#38b6f6)}
+  .btn-acc svg,.btn-outline svg{width:18px;height:18px;flex:none}
+  .btn-outline{background:rgba(255,255,255,.02);color:var(--txt);border:1.5px solid rgba(56,182,246,.65);
+    font-weight:700;padding:.55rem 1.1rem;border-radius:10px;cursor:pointer;font-size:.95rem;
+    text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
+  .btn-outline svg{color:var(--acc)}
+  .btn-outline:hover{background:rgba(56,182,246,.12)}
+
+  main{max-width:1260px;margin:0 auto;padding:0 1rem 3rem}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+    padding:3rem 0 2.4rem}
+  .badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(14,53,101,.55);
+    border:1px solid rgba(56,182,246,.5);
+    color:var(--acc2);font-size:.82rem;font-weight:600;letter-spacing:.03em;
+    padding:.4rem .9rem;border-radius:999px;margin-bottom:1.1rem;
+    box-shadow:0 0 16px rgba(37,99,235,.25)}
+  .badge svg{width:13px;height:13px;flex:none}
+  .hero h1{margin:0 0 .4rem;font-family:var(--font-d);font-size:clamp(2.9rem,5.6vw,4.55rem);
+    line-height:1.03;font-weight:700;letter-spacing:.012em;text-transform:uppercase}
+  .hero h1 .acc{color:#38b6f6;display:block;text-shadow:0 2px 22px rgba(56,182,246,.25)}
+  .hero p.lead{color:#bcd4f2;max-width:33rem;font-size:1.06rem}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+  .hero-card{background:radial-gradient(circle at 50% 42%,rgba(37,99,235,.38),rgba(3,12,24,0) 68%),#030c18;
+    border:1px solid rgba(56,182,246,.4);border-top:6px solid #1e7fc4;border-radius:24px;padding:2.4rem 1.8rem;
+    box-shadow:0 0 55px rgba(56,182,246,.18),0 0 110px rgba(37,99,235,.28),0 24px 60px rgba(0,0,0,.65);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.2rem}
+  .hero-card .big7{font-family:var(--font-d);font-weight:700;font-size:clamp(7rem,16vw,11rem);line-height:.95;
+    color:var(--acc);text-shadow:0 6px 34px rgba(56,182,246,.35)}
+  .hero-card .hc1{font-family:var(--font-d);font-weight:600;font-size:1.5rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero-card .hc2{font-size:.78rem;letter-spacing:.3em;color:var(--acc);font-weight:700;text-transform:uppercase}
+
+  /* Tira de datos */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.6rem 0 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+  .stat .n{font-family:var(--font-d);font-size:1.9rem;font-weight:700;color:var(--acc);line-height:1.15}
+  .stat .l{font-size:.8rem;color:var(--muted);font-weight:600}
+
+  section.blk{padding:2rem 0 0}
+
+  /* Páginas (una vista a la vez) */
+  .page-view{display:none}
+  .page-view.active{display:block;animation:pageIn .22s ease}
+  @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.page-view.active{animation:none}}
+  .cat-chrome{padding-top:1.7rem}
+  .cat-chrome[hidden]{display:none}
+
+  /* Accesos rápidos del inicio */
+  .quick-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;padding:0 0 2.4rem}
+  .quick-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.05rem 1.1rem;text-decoration:none;color:var(--txt);display:block}
+  .quick-card:hover{border-color:rgba(56,182,246,.6);background:var(--panel2)}
+  .quick-card .ic-wrap{width:42px;height:42px;border-radius:10px;background:var(--panel2);
+    border:1px solid rgba(56,182,246,.45);display:grid;place-items:center;color:var(--acc);margin-bottom:.65rem}
+  .quick-card .ic-wrap svg{width:21px;height:21px}
+  .quick-card b{display:block;font-family:var(--font-d);font-weight:600;letter-spacing:.04em;
+    text-transform:uppercase;font-size:1.05rem;line-height:1.15}
+  .quick-card span{display:block;font-size:.82rem;color:var(--muted);margin-top:.25rem;line-height:1.35}
+  .quick-card .go{display:inline-flex;align-items:center;gap:.35rem;margin-top:.6rem;
+    font-size:.8rem;font-weight:800;color:var(--acc2)}
+  .quick-card .go svg{width:14px;height:14px}
+  section.blk h2{font-family:var(--font-d);font-size:1.9rem;margin:0 0 .3rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.025em}
+  section.blk h2 .acc{color:var(--acc)}
+  section.blk .sub{color:var(--muted);margin:0 0 1.1rem;font-size:.95rem}
+
+  /* Filtros */
+  .filters{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+  .filters label{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:9px;padding:.45rem .7rem;font-size:.95rem;font-weight:600;min-height:2.5rem}
+  /* Menú de categorías (como el de torneos de la Liga Imperial) */
+  .cat-bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.15rem;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.75rem .85rem}
+  .cat-bar-label{display:flex;align-items:center;gap:.6rem;flex:none}
+  .cat-bar-label .ic-wrap{width:40px;height:40px;border-radius:10px;background:var(--panel2);
+    border:1px solid rgba(56,182,246,.45);display:grid;place-items:center;color:var(--acc)}
+  .cat-bar-label .ic-wrap svg{width:20px;height:20px}
+  .cat-bar-label strong{display:block;font-family:var(--font-d);text-transform:uppercase;letter-spacing:.06em;
+    font-size:.95rem;line-height:1.1}
+  .cat-bar-label span{display:block;font-size:.78rem;color:var(--muted);line-height:1.25}
+  .cat-menu{position:relative;flex:1;min-width:min(100%,340px);max-width:520px;margin-left:auto}
+  .cat-btn{width:100%;display:flex;align-items:center;gap:.7rem;text-align:left;cursor:pointer;
+    background:linear-gradient(180deg,#123a6b,#0d2c52);color:var(--txt);
+    border:1.5px solid rgba(56,182,246,.65);border-radius:11px;padding:.55rem .8rem .55rem 1rem;min-height:3.15rem;
+    box-shadow:0 6px 20px rgba(0,0,0,.28)}
+  .cat-btn:hover{border-color:var(--acc);background:linear-gradient(180deg,#174a85,#103763)}
+  .cat-btn .t-kicker{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:800;line-height:1}
+  .cat-btn .t-name{display:block;font-family:var(--font-d);font-size:1.28rem;font-weight:600;letter-spacing:.03em;
+    text-transform:uppercase;line-height:1.15;margin-top:.15rem}
+  .cat-btn .t-meta{display:block;font-size:.78rem;color:var(--muted);line-height:1.2}
+  .cat-btn .chev{margin-left:auto;flex:none;width:34px;height:34px;border-radius:8px;background:var(--acc);
+    color:#03233d;display:grid;place-items:center}
+  .cat-btn .chev svg{width:18px;height:18px;transition:transform .18s ease}
+  .cat-menu.open .cat-btn .chev svg{transform:rotate(180deg)}
+  .cat-dropdown{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:80;display:none;
+    background:#081f3d;border:1px solid rgba(56,182,246,.5);border-radius:14px;overflow:hidden;
+    box-shadow:0 22px 50px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.03)}
+  .cat-menu.open .cat-dropdown{display:block}
+  .cat-dropdown-head{padding:.7rem 1rem .55rem;background:var(--panel2);border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .cat-dropdown-head strong{font-family:var(--font-d);letter-spacing:.06em;text-transform:uppercase;font-size:.86rem}
+  .cat-dropdown-head span{font-size:.75rem;color:var(--muted)}
+  .cat-list{padding:.35rem}
+  .cat-item{width:100%;display:flex;align-items:center;gap:.75rem;text-align:left;cursor:pointer;
+    background:transparent;border:1px solid transparent;color:var(--txt);border-radius:10px;
+    padding:.62rem .65rem;min-height:3rem}
+  .cat-item:hover{background:rgba(56,182,246,.08);border-color:rgba(56,182,246,.25)}
+  .cat-item.on{background:rgba(56,182,246,.14);border-color:rgba(56,182,246,.55)}
+  .cat-item .dot{width:9px;height:9px;border-radius:50%;background:var(--muted2);flex:none}
+  .cat-item.on .dot{background:var(--acc);box-shadow:0 0 0 4px rgba(56,182,246,.18)}
+  .cat-item .nm{flex:1;min-width:0}
+  .cat-item .nm b{display:block;font-family:var(--font-d);font-weight:600;letter-spacing:.03em;
+    text-transform:uppercase;font-size:1rem;line-height:1.15;white-space:normal}
+  .cat-item .nm span{display:block;font-size:.76rem;color:var(--muted);line-height:1.25}
+  .cat-item .check{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#03233d;
+    display:none;place-items:center}
+  .cat-item.on .check{display:grid}
+  .cat-item .check svg{width:14px;height:14px}
+  .cat-current{font-size:.86rem;color:var(--muted)}
+  .cat-current b{color:var(--acc2)}
+
+  /* Tabla */
+  .table-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{padding:.55rem .6rem;text-align:center;white-space:nowrap}
+  th{background:var(--panel2);color:var(--acc2);font-family:var(--font-d);font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+  td.team,th.team{text-align:left;white-space:normal;min-width:150px;font-weight:700;overflow-wrap:anywhere}
+  tbody tr{border-top:1px solid var(--line)}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+  tbody tr.top1{background:rgba(56,182,246,.10)}
+  tbody tr.top4{background:rgba(56,182,246,.045)}
+  td.pts{font-family:var(--font-d);font-weight:700;color:var(--acc2);font-size:1.08rem}
+  td.pos{font-weight:800;color:var(--muted)}
+  tr.top1 td.pos{color:var(--acc)}
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted2);margin-top:.55rem}
+  .legend span::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+  .legend .l1::before{background:var(--acc)}
+  .legend .l4::before{background:rgba(56,182,246,.35)}
+  .legend .lx::before{display:none}
+
+  /* Partidos */
+  .jornada-head{display:flex;align-items:baseline;gap:.8rem;margin:1.4rem 0 .7rem;flex-wrap:wrap}
+  .jornada-title{font-family:var(--font-d);font-size:1.28rem;font-weight:600;color:var(--acc2);
+    text-transform:uppercase;letter-spacing:.04em}
+  .jornada-date{color:var(--muted2);font-size:.85rem}
+  .matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:.7rem}
+  .match{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem .95rem}
+  .match .teams{display:flex;align-items:center;gap:.5rem;font-family:var(--font-d);font-weight:600;font-size:.98rem;letter-spacing:.02em}
+  .match .teams .t{flex:1}
+  .match .teams .t.away{text-align:right}
+  .match .score{font-family:var(--font-d);font-weight:700;font-size:1.32rem;color:var(--acc2);min-width:3.4rem;text-align:center}
+  .match .score.pending{color:var(--muted2);font-size:.8rem;font-weight:700}
+  .match .meta{margin-top:.55rem;font-size:.78rem;color:var(--muted2);display:flex;gap:.9rem;flex-wrap:wrap}
+  .match .meta .ic{width:13px;height:13px;vertical-align:-2px;color:var(--acc);margin-right:.3rem}
+  .tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.05em;
+    padding:.1rem .45rem;border-radius:5px;background:var(--chip);color:var(--acc2)}
+  .tag.none{background:#3a2b12;color:#ffb84d}
+  .bye{font-size:.9rem;color:var(--muted);margin-top:.6rem;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:.55rem .85rem}
+  .bye strong{color:var(--acc2)}
+  .empty-note{background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);
+    padding:1.4rem;text-align:center;color:var(--muted)}
+
+  /* Goleo */
+  .scorer{display:flex;align-items:center;gap:.9rem;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin-bottom:.55rem}
+  .scorer .rk{font-family:var(--font-d);font-weight:700;font-size:1.25rem;color:var(--acc);min-width:2rem;text-align:center}
+  .scorer .who{flex:1}
+  .scorer .who .nm{font-weight:700}
+  .scorer .who .tm{font-size:.8rem;color:var(--muted)}
+  .scorer .gl{font-family:var(--font-d);font-weight:700;font-size:1.45rem;color:var(--acc2)}
+  .scorer .gl small{display:block;font-size:.62rem;color:var(--muted2);font-weight:700;letter-spacing:.08em;text-align:right}
+
+  /* Equipos */
+  .teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem}
+  .team-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.95rem 1rem}
+  .team-card .nm{font-family:var(--font-d);font-weight:600;font-size:1.02rem;letter-spacing:.03em}
+  .team-card .dt{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+  .team-card .dt b{color:var(--acc2)}
+
+  footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1.6rem 1rem 2.2rem;
+    text-align:center;color:var(--muted2);font-size:.85rem}
+  footer .q{color:var(--acc2);font-family:var(--font-d);font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+
+  @media (max-width:820px){
+    .cat-bar{gap:.7rem}
+    .cat-bar-label{flex-basis:100%}
+    .cat-menu{margin-left:0;max-width:none;min-width:0;flex-basis:100%}
+    .cat-dropdown{position:absolute}
+    .hero{grid-template-columns:1fr;padding-top:1.6rem}
+    .hero-card{padding:1.6rem 1.2rem}
+    nav.main{margin-left:0;width:100%}
+    th,td{padding:.45rem .18rem;font-size:.78rem}
+    td.team,th.team{min-width:92px}
+    .matches{grid-template-columns:1fr}
+    .quick-nav{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span class="sp">✦</span>&nbsp; Liga de Fútbol 7 Héctor Espino &nbsp;•&nbsp; <span class="q">Hermosillo, Sonora</span> &nbsp;<span class="sp">✦</span></div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="#inicio">
+      <span class="ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7l3.2 2.3-1.2 3.8h-4L8.8 9.3z" fill="currentColor" stroke="none"/><path d="M12 2v5M19.5 6.5L15.2 9.3M21 15l-5 .1M16.5 20.8L14 13.1M7.5 20.8L10 13.1M3 15l5 .1M4.5 6.5l4.3 2.8"/></svg></span>
+      <span><span class="b1">FÚTBOL 7 HÉCTOR ESPINO</span><br /><span class="b2">LIGA DE FÚTBOL 7 · HERMOSILLO</span></span>
+    </a>
+    <nav class="main">
+      <a href="#inicio" data-nav="inicio" class="active">Inicio</a>
+      <div class="cat-nav-wrap" id="headerCatWrap">
+        <button class="cat-nav-btn" id="navCategorias" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="headerCatDropdown" aria-label="Seleccionar categoría" title="Seleccionar categoría">
+          <svg class="tn-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span class="tn-current" id="headerCatCurrent">Categoría A</span>
+          <svg class="tn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="header-dropdown" id="headerCatDropdown" role="menu" aria-label="Seleccionar categoría">
+          <div class="cat-dropdown-head"><strong>Selecciona una categoría</strong><span>Liga de Fútbol 7</span></div>
+          <div class="cat-list" id="headerCatList"></div>
+          <p class="header-cat-note">Solo cambia la categoría, sin cambiar de página: se aplica a Tabla General, Equipos, Roles de juego y Goleo.</p>
+        </div>
+      </div>
+      <a href="#equipos" data-nav="equipos">Equipos</a>
+      <a href="#roles" data-nav="roles">Roles de juego</a>
+      <a href="#tabla" data-nav="tabla">Tabla General</a>
+      <a href="#goleo" data-nav="goleo">Goleo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- PÁGINA: INICIO -->
+  <div class="page-view active" id="page-inicio">
+  <div class="hero">
+    <div>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>Portal oficial de la liga</span>
+      <h1>LIGA DE FÚTBOL 7 <span class="acc">HÉCTOR ESPINO</span></h1>
+      <p class="lead">Tabla general, equipos, roles de juego y goleo de la Liga de Fútbol 7 Héctor Espino de Hermosillo, Sonora.</p>
+      <div class="hero-cta">
+        <a class="btn-acc" href="#tabla" style="font-size:1.02rem;padding:.85rem 1.6rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Ver Tabla General</a>
+        <a class="btn-outline" href="#roles" style="padding:.85rem 1.4rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Ver Roles de juego</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="statEquipos">—</div><div class="l">Equipos en Categoría A</div></div>
+        <div class="stat"><div class="n" id="statCategorias">—</div><div class="l">Categorías</div></div>
+        <div class="stat"><div class="n" id="statPartidos">—</div><div class="l">Partidos publicados</div></div>
+        <div class="stat"><div class="n" id="statJornadas">—</div><div class="l">Jornadas cargadas</div></div>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hc2">Fútbol 7</div>
+      <div class="big7">7</div>
+      <div class="hc1">Héctor Espino</div>
+      <div class="hc2">Hermosillo · Sonora</div>
+    </div>
+  </div>
+  <nav class="quick-nav" aria-label="Secciones de la liga">
+    <a class="quick-card" href="#tabla">
+      <span class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+      <b>Tabla General</b><span>Posiciones y puntos de cada categoría.</span>
+      <span class="go">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </a>
+    <a class="quick-card" href="#equipos">
+      <span class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <b>Equipos</b><span>Los equipos de cada categoría y su posición.</span>
+      <span class="go">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </a>
+    <a class="quick-card" href="#roles">
+      <span class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+      <b>Roles de juego</b><span>Partidos por jornada, horarios y resultados.</span>
+      <span class="go">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </a>
+    <a class="quick-card" href="#goleo">
+      <span class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+      <b>Goleo</b><span>Los máximos goleadores de cada categoría.</span>
+      <span class="go">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </a>
+  </nav>
+  </div>
+
+  <!-- BARRA DE CATEGORÍA: compartida por las páginas de datos -->
+  <div class="cat-chrome" id="catChrome" hidden>
+  <div class="cat-bar">
+    <div class="cat-bar-label">
+      <span class="ic-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+      <span><strong>Categorías</strong><span>Elige la categoría en el menú</span></span>
+    </div>
+    <div class="cat-menu" id="catMenu">
+      <button class="cat-btn" id="catBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="catDropdown">
+        <span style="flex:1;min-width:0">
+          <span class="t-kicker">Categoría seleccionada</span>
+          <span class="t-name" id="catBtnName">Categoría A</span>
+          <span class="t-meta" id="catBtnMeta">Toca para cambiar de categoría</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="cat-dropdown" id="catDropdown" role="menu" aria-label="Menú de categorías">
+        <div class="cat-dropdown-head"><strong>Selecciona una categoría</strong><span>Liga de Fútbol 7</span></div>
+        <div class="cat-list" id="catList"></div>
+      </div>
+    </div>
+    <p class="cat-current" id="catCurrent" style="margin:0;width:100%">Viendo: <b>Categoría A</b> — cambia de categoría aquí y se actualiza la página que estás viendo.</p>
+  </div>
+  </div>
+
+  <!-- PÁGINA: TABLA GENERAL -->
+  <section class="blk page-view" id="page-tabla">
+    <h2>Tabla <span class="acc">General</span></h2>
+    <p class="sub">Posiciones de la categoría elegida en el menú de arriba. La tabla se calcula con los marcadores cargados; por ahora los roles están sin marcadores, así que todos los equipos aparecen en ceros.</p>
+    <div id="tablaBox"></div>
+    <div class="legend"><span class="l1">Líder</span><span class="l4">Primeros 4 lugares</span><span class="lx">PJ jugados · PG ganados · PE empatados · PP perdidos · GF goles a favor · GC goles en contra · DF diferencia · Pts puntos</span></div>
+  </section>
+
+  <!-- ROLES Y RESULTADOS -->
+  <section class="blk page-view" id="page-roles">
+    <h2>Roles de juego y <span class="acc">Resultados</span></h2>
+    <p class="sub">Partidos por jornada de la categoría elegida en el menú de arriba. La Categoría A tiene 13 equipos y 5 partidos por jornada, así que 3 equipos descansan en cada jornada: si un equipo no aparece en una jornada, está descansando. La jornada 1 aún no está cargada.</p>
+    <div class="filters">
+      <label for="selJornada">Jornada:</label>
+      <select id="selJornada"></select>
+      <label for="selVista">Ver:</label>
+      <select id="selVista">
+        <option value="todas">Todas las jornadas</option>
+        <option value="resultados">Solo con resultado</option>
+        <option value="programados">Solo programados</option>
+      </select>
+    </div>
+    <div id="rolesBox"></div>
+  </section>
+
+  <!-- GOLEO -->
+  <section class="blk page-view" id="page-goleo">
+    <h2>Tabla de <span class="acc">Goleo</span></h2>
+    <p class="sub">Goleadores de la categoría elegida en el menú de arriba.</p>
+    <div id="goleoBox"></div>
+  </section>
+
+  <!-- EQUIPOS -->
+  <section class="blk page-view" id="page-equipos">
+    <h2><span class="acc">Equipos</span> de la categoría</h2>
+    <p class="sub">Equipos registrados en la categoría elegida en el menú, con su posición actual en la tabla.</p>
+    <div id="equiposBox"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="q">Liga de Fútbol 7 Héctor Espino</div>
+  <p>Liga de Fútbol 7 Héctor Espino · Hermosillo, Sonora</p>
+  <p>Categoría A: jornadas 2, 3 y 4 cargadas al 7 de diciembre de 2026. La jornada 1 se agregará en cuanto esté disponible.</p>
+</footer>
+
+<script>
+/* ============ NAVEGACIÓN POR PÁGINAS (clic directo) ============
+   Cada enlace cambia de página al instante con su propio clic; el hash solo
+   se sincroniza con replaceState para conservar el enlace de la página. */
+var PAGINAS=["inicio","tabla","equipos","roles","goleo"];
+function mostrarPagina(nombre,sinScroll){
+  if(PAGINAS.indexOf(nombre)===-1) nombre="inicio";
+  PAGINAS.forEach(function(pg){
+    var el=document.getElementById("page-"+pg);
+    if(el) el.classList.toggle("active",pg===nombre);
+  });
+  var chrome=document.getElementById("catChrome");
+  if(chrome) chrome.hidden=(nombre==="inicio");
+  document.querySelectorAll("nav.main a[data-nav]").forEach(function(a){
+    a.classList.toggle("active",a.getAttribute("data-nav")===nombre);
+  });
+  try{ cerrarMenuCategoria(); }catch(e){}
+  try{ cerrarMenuCategoriaHeader(); }catch(e){}
+  if(!sinScroll) window.scrollTo(0,0);
+}
+function paginaDesdeHash(sinScroll){
+  var h=(location.hash||"#inicio").replace("#","").replace("/","");
+  mostrarPagina(h,sinScroll);
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var a=(t && t.closest) ? t.closest('a[href^="#"]') : null;
+  if(!a) return;
+  var destino=(a.getAttribute("href")||"").replace("#","").replace("/","");
+  if(PAGINAS.indexOf(destino)===-1) return;
+  e.preventDefault();
+  mostrarPagina(destino,false);
+  try{ history.replaceState(null,"","#"+destino); }catch(err){}
+});
+window.addEventListener("hashchange",function(){ paginaDesdeHash(false); });
+
+/* ============ DATOS (roles pasados por la liga, 7 de diciembre de 2026) ============
+   Partido: [jornada, fecha, local, gl, gv, visitante, campo, hora, nota]
+   gl/gv null = sin marcador cargado todavía.
+   La Categoría A tiene 13 equipos: cada jornada se juegan 5 partidos y
+   3 equipos descansan (descansa = lista de equipos que no juegan esa jornada). */
+var CATS = {
+  a: { nombre:"Categoría A",
+  equiposSolo:["PARTY POOPERS","BARRIOS FC","TECH GUARDIANS","BARRANCA FC","MANTENIMIENTO FMI","UNDER DOGS","NIUPI","EX FLACOS","BARBERIA 232","CEDROS DE SONORA","PAFUS","COCOS LOCOS","REAL ME DUELE"],
+  tabla:[],
+  goleo:null,
+  descansa:{
+    2:["PAFUS","COCOS LOCOS","REAL ME DUELE"],
+    3:["PARTY POOPERS","TECH GUARDIANS","REAL ME DUELE"],
+    4:["TECH GUARDIANS","UNDER DOGS","PAFUS"]
+  },
+  partidos:[
+    [4,"30 Nov 2026","BARBERIA 232",null,null,"COCOS LOCOS","Pendiente","7:30 – 8:20 PM",""],
+    [4,"30 Nov 2026","MANTENIMIENTO FMI",null,null,"BARRANCA FC","Pendiente","8:20 – 9:10 PM",""],
+    [4,"30 Nov 2026","BARRIOS FC",null,null,"EX FLACOS","Pendiente","9:10 – 10:00 PM",""],
+    [4,"30 Nov 2026","NIUPI",null,null,"REAL ME DUELE","Pendiente","10:00 – 10:50 PM",""],
+    [4,"1 Dic 2026","PARTY POOPERS",null,null,"CEDROS DE SONORA","Pendiente","7:30 – 8:20 PM",""],
+    [3,"23 Nov 2026","BARRIOS FC",null,null,"BARBERIA 232","Pendiente","7:30 – 8:20 PM",""],
+    [3,"23 Nov 2026","EX FLACOS",null,null,"NIUPI","Pendiente","8:20 – 9:10 PM",""],
+    [3,"23 Nov 2026","PAFUS",null,null,"MANTENIMIENTO FMI","Pendiente","9:10 – 10:00 PM",""],
+    [3,"23 Nov 2026","BARRANCA FC",null,null,"UNDER DOGS","Pendiente","10:00 – 10:50 PM",""],
+    [3,"24 Nov 2026","CEDROS DE SONORA",null,null,"COCOS LOCOS","Pendiente","7:30 – 8:20 PM",""],
+    [2,"16 Nov 2026","PARTY POOPERS",null,null,"BARRIOS FC","Pendiente","7:30 – 8:20 PM",""],
+    [2,"16 Nov 2026","TECH GUARDIANS",null,null,"BARRANCA FC","Pendiente","8:20 – 9:10 PM",""],
+    [2,"16 Nov 2026","MANTENIMIENTO FMI",null,null,"UNDER DOGS","Pendiente","9:10 – 10:00 PM",""],
+    [2,"16 Nov 2026","NIUPI",null,null,"EX FLACOS","Pendiente","10:00 – 10:50 PM",""],
+    [2,"17 Nov 2026","BARBERIA 232",null,null,"CEDROS DE SONORA","Pendiente","7:30 – 8:20 PM",""]
+  ]}
+};
+var ORDEN=["a"];
+var catActual="a";
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function equiposDe(k){
+  var c=CATS[k], set={}, out=[];
+  function add(n){ if(n && !set[n]){ set[n]=1; out.push(n); } }
+  c.tabla.forEach(function(r){ add(r[0]); });
+  (c.equiposSolo||[]).forEach(add);
+  c.partidos.forEach(function(p){ add(p[2]); add(p[5]); });
+  return out;
+}
+/* La Tabla General se calcula desde los partidos con marcador:
+   así, al cargar o corregir un resultado, se actualiza sola. */
+function calcularTabla(k){
+  var c=CATS[k];
+  var jugados=c.partidos.filter(function(p){ return p[3]!==null && p[4]!==null; });
+  if(!jugados.length){
+    if(c.tabla.length) return c.tabla;
+    /* Categoría con equipos registrados pero sin partidos con marcador:
+       la Tabla General se muestra con todos los equipos en ceros. */
+    return equiposDe(k).map(function(nm){ return [nm,0,0,0,0,0,0,0,0]; });
+  }
+  var map={};
+  equiposDe(k).forEach(function(nm){ map[nm]=[nm,0,0,0,0,0,0,0,0]; });
+  jugados.forEach(function(p){
+    var L=map[p[2]], V=map[p[5]]; if(!L||!V) return;
+    L[1]++; V[1]++; L[5]+=p[3]; L[6]+=p[4]; V[5]+=p[4]; V[6]+=p[3];
+    if(p[3]>p[4]){ L[2]++; V[4]++; } else if(p[3]<p[4]){ V[2]++; L[4]++; } else { L[3]++; V[3]++; }
+  });
+  var rows=Object.keys(map).map(function(nm){ var r=map[nm]; r[7]=r[5]-r[6]; r[8]=r[2]*3+r[3]; return r; });
+  rows.sort(function(a,b){ return b[8]-a[8] || b[7]-a[7] || b[5]-a[5] || (b[1]>0)-(a[1]>0) || a[0].localeCompare(b[0]); });
+  var conDatos=rows.filter(function(r){ return r[1]>0; });
+  var sinDatos=rows.filter(function(r){ return r[1]===0; });
+  return conDatos.concat(sinDatos);
+}
+
+function renderTabla(){
+  var c=CATS[catActual], box=document.getElementById("tablaBox");
+  var filas=calcularTabla(catActual);
+  if(!filas.length){ box.innerHTML='<div class="empty-note">Sin tabla publicada en esta categoría.</div>'; return; }
+  var h='<div class="table-wrap"><table><thead><tr><th>#</th><th class="team">Equipo</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DF</th><th>Pts</th></tr></thead><tbody>';
+  filas.forEach(function(r,i){
+    var cls = i===0 ? "top1" : (i<4 ? "top4" : "");
+    function v(x){ return x===null ? "—" : x; }
+    h+='<tr class="'+cls+'"><td class="pos">'+(i+1)+'</td><td class="team">'+esc(r[0])+"</td><td>"+v(r[1])+"</td><td>"+v(r[2])+"</td><td>"+v(r[3])+"</td><td>"+v(r[4])+"</td><td>"+v(r[5])+"</td><td>"+v(r[6])+"</td><td>"+v(r[7])+'</td><td class="pts">'+v(r[8])+"</td></tr>";
+  });
+  h+="</tbody></table></div>";
+  box.innerHTML=h;
+}
+
+function jornadasDe(c){
+  var set={}; c.partidos.forEach(function(p){ if(!(p[0] in set)) set[p[0]]=p[1]; });
+  return Object.keys(set).map(Number).sort(function(a,b){return b-a;}).map(function(j){return [j,set[j]];});
+}
+function llenarJornadas(){
+  var c=CATS[catActual], sel=document.getElementById("selJornada");
+  sel.innerHTML='<option value="todas">Todas</option>';
+  jornadasDe(c).forEach(function(jd){
+    var o=document.createElement("option"); o.value=jd[0]; o.textContent="Jornada "+jd[0]+" · "+jd[1]; sel.appendChild(o);
+  });
+}
+
+function listaDescansan(arr){
+  var partes=arr.map(function(nm){ return "<strong>"+esc(nm)+"</strong>"; });
+  if(partes.length===1) return partes[0];
+  return partes.slice(0,-1).join(", ")+" y "+partes[partes.length-1];
+}
+
+function renderRoles(){
+  var c=CATS[catActual], box=document.getElementById("rolesBox");
+  var selJ=document.getElementById("selJornada").value, vista=document.getElementById("selVista").value;
+  if(!c.partidos.length){ box.innerHTML='<div class="empty-note">Sin partidos publicados en esta categoría.</div>'; return; }
+  var grupos={};
+  c.partidos.forEach(function(p){
+    if(selJ!=="todas" && p[0]!==Number(selJ)) return;
+    if(vista==="resultados" && p[3]===null) return;
+    if(vista==="programados" && p[3]!==null) return;
+    (grupos[p[0]]=grupos[p[0]]||[]).push(p);
+  });
+  var js=Object.keys(grupos).map(Number).sort(function(a,b){return b-a;});
+  if(!js.length){ box.innerHTML='<div class="empty-note">No hay partidos con ese filtro en esta categoría.</div>'; return; }
+  var h="";
+  js.forEach(function(j){
+    var fecha=grupos[j][0][1];
+    h+='<div class="jornada-head"><span class="jornada-title">Jornada '+j+'</span><span class="jornada-date">'+esc(fecha)+"</span></div>";
+    h+='<div class="matches">';
+    grupos[j].forEach(function(p){
+      var jugado=p[3]!==null;
+      var score=jugado ? p[3]+" – "+p[4] : "vs";
+      var tag=jugado ? '<span class="tag">Final</span>' : '<span class="tag none">Sin marcador cargado</span>';
+      if(p[8] && p[8]!=="Sin marcador cargado") tag+=' <span class="tag">'+esc(p[8])+"</span>";
+      h+='<div class="match"><div class="teams"><span class="t">'+esc(p[2])+'</span><span class="score'+(jugado?"":" pending")+'">'+score+'</span><span class="t away">'+esc(p[5])+'</span></div><div class="meta"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+esc(p[6]==="Pendiente"?"Campo por confirmar":p[6])+'</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'+esc(p[7])+"</span>"+tag+"</div></div>";
+    });
+    h+="</div>";
+    if(c.descansa && c.descansa[j] && c.descansa[j].length){
+      h+='<p class="bye">Descansan esta jornada: '+listaDescansan(c.descansa[j])+"</p>";
+    }
+  });
+  box.innerHTML=h;
+}
+
+function renderGoleo(){
+  var box=document.getElementById("goleoBox");
+  var c=CATS[catActual];
+  if(c.goleo && c.goleo.length){
+    var h="";
+    c.goleo.forEach(function(g,i){
+      h+='<div class="scorer"><div class="rk">'+(i+1)+'</div><div class="who"><div class="nm">'+esc(g[0])+'</div><div class="tm">'+esc(g[1])+'</div></div><div class="gl">'+g[2]+"<small>GOLES</small></div></div>";
+    });
+    box.innerHTML=h; return;
+  }
+  box.innerHTML='<div class="empty-note">Aún no hay goleo publicado en '+esc(c.nombre)+'. La tabla de goleadores se llenará en cuanto se carguen los marcadores de los partidos.</div>';
+}
+
+function renderEquipos(){
+  var c=CATS[catActual], box=document.getElementById("equiposBox");
+  var filas=calcularTabla(catActual);
+  var lista = filas.length ? filas.map(function(r){return r[0];}) : equiposDe(catActual);
+  if(!lista.length){ box.innerHTML='<div class="empty-note">Sin equipos publicados en esta categoría.</div>'; return; }
+  var hayJugados=c.partidos.some(function(p){ return p[3]!==null; });
+  var pos={}; filas.forEach(function(r,i){ pos[r[0]]=i+1; });
+  var pts={}; filas.forEach(function(r){ pts[r[0]]=r[8]; });
+  var h='<div class="teams-grid">';
+  lista.forEach(function(nm){
+    var d = hayJugados ? "Posición <b>#"+pos[nm]+"</b> · <b>"+pts[nm]+"</b> pts" : "Sin marcadores cargados todavía";
+    h+='<div class="team-card"><div class="nm">'+esc(nm)+'</div><div class="dt">'+d+"</div></div>";
+  });
+  h+="</div>";
+  box.innerHTML=h;
+}
+
+function renderTodo(){ renderTabla(); llenarJornadas(); renderRoles(); renderGoleo(); renderEquipos(); }
+document.getElementById("selJornada").addEventListener("change",renderRoles);
+document.getElementById("selVista").addEventListener("change",renderRoles);
+
+/* ============ SELECTOR DE CATEGORÍAS (encabezado y barra) ============ */
+function detalleCategoria(k){
+  var c=CATS[k];
+  var js={}; c.partidos.forEach(function(p){ js[p[0]]=1; });
+  var nj=Object.keys(js).length;
+  return equiposDe(k).length+" equipos · "+c.partidos.length+" partidos"+(nj?" · "+nj+" jornadas":"");
+}
+function itemCategoria(k){
+  var on = k===catActual;
+  return '<button class="cat-item'+(on?" on":"")+'" type="button" role="menuitem" data-cat="'+k+'">'
+    +'<span class="dot"></span><span class="nm"><b>'+esc(CATS[k].nombre)+'</b><span>'+esc(detalleCategoria(k))+'</span></span>'
+    +'<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>';
+}
+function construirListasCategorias(){
+  var h=ORDEN.map(itemCategoria).join("");
+  document.getElementById("catList").innerHTML=h;
+  document.getElementById("headerCatList").innerHTML=h;
+}
+function actualizarBotonCategoria(){
+  var c=CATS[catActual];
+  document.getElementById("catBtnName").textContent=c.nombre;
+  document.getElementById("catBtnMeta").textContent=detalleCategoria(catActual)+" · Toca para cambiar";
+  document.getElementById("headerCatCurrent").textContent=c.nombre;
+  document.getElementById("catCurrent").innerHTML="Viendo: <b>"+esc(c.nombre)+"</b> — cambia de categoría aquí y se actualiza la página que estás viendo.";
+}
+function elegirCategoria(k){
+  if(!CATS[k]) return;
+  catActual=k;
+  construirListasCategorias();
+  actualizarBotonCategoria();
+  renderTodo();
+  cerrarMenuCategoria();
+  cerrarMenuCategoriaHeader();
+}
+/* Menú de la barra de categoría */
+var catMenu=document.getElementById("catMenu"), catBtn=document.getElementById("catBtn");
+function cerrarMenuCategoria(){ catMenu.classList.remove("open"); catBtn.setAttribute("aria-expanded","false"); }
+catBtn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var abierto=catMenu.classList.toggle("open");
+  catBtn.setAttribute("aria-expanded",abierto?"true":"false");
+});
+/* Menú del encabezado */
+var headerCatWrap=document.getElementById("headerCatWrap"), navCategorias=document.getElementById("navCategorias");
+function cerrarMenuCategoriaHeader(){ headerCatWrap.classList.remove("open"); navCategorias.setAttribute("aria-expanded","false"); }
+navCategorias.addEventListener("click",function(e){
+  e.stopPropagation();
+  var abierto=headerCatWrap.classList.toggle("open");
+  navCategorias.setAttribute("aria-expanded",abierto?"true":"false");
+});
+document.addEventListener("click",function(e){
+  if(!catMenu.contains(e.target)) cerrarMenuCategoria();
+  if(!headerCatWrap.contains(e.target)) cerrarMenuCategoriaHeader();
+  var item=(e.target && e.target.closest) ? e.target.closest("[data-cat]") : null;
+  if(item) elegirCategoria(item.getAttribute("data-cat"));
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ cerrarMenuCategoria(); cerrarMenuCategoriaHeader(); }
+});
+
+/* Estadísticas del hero */
+function actualizarStats(){
+  var eq=0, pa=0, js={};
+  ORDEN.forEach(function(k){ var c=CATS[k]; if(!c) return;
+    eq += equiposDe(k).length;
+    pa += c.partidos.length;
+    c.partidos.forEach(function(p){ js[k+"-"+p[0]]=1; });
+  });
+  document.getElementById("statEquipos").textContent=eq;
+  document.getElementById("statCategorias").textContent=ORDEN.length;
+  document.getElementById("statPartidos").textContent=pa;
+  document.getElementById("statJornadas").textContent=Object.keys(js).length;
+}
+
+/* ============ ARRANQUE ============ */
+construirListasCategorias();
+actualizarBotonCategoria();
+actualizarStats();
+renderTodo();
+paginaDesdeHash(true);
+</script>
+</body>
+</html>
